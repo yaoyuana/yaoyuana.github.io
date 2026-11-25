@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
   <head>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/js/Plugins/jquery-3.6.0.min.js"></script>
     
 <meta charset="UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -36,15 +36,15 @@
 <link rel="canonical" href="https://yaoyuan.vip/2022/11/30/11-GitSubmodule使用/"/>
 
 
-<meta name="description" content="body{     background: linear-gradient(150deg,#BEDBDF,#ebf4f5,#ACD1D0) !important; }">
+<meta name="description" content="子模块怎么加、怎么拉、怎么更、怎么删。父仓库只记 SHA，克隆记得 --recurse-submodules，改完子模块记得先 push 再提交父仓库。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Git SubModule使用">
 <meta property="og:url" content="https://yaoyuan.vip/2022/11/30/11-GitSubmodule%E4%BD%BF%E7%94%A8/index.html">
 <meta property="og:site_name" content="yaoyuan">
-<meta property="og:description" content="body{     background: linear-gradient(150deg,#BEDBDF,#ebf4f5,#ACD1D0) !important; }">
+<meta property="og:description" content="子模块怎么加、怎么拉、怎么更、怎么删。父仓库只记 SHA，克隆记得 --recurse-submodules，改完子模块记得先 push 再提交父仓库。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-11-30T06:15:22.000Z">
-<meta property="article:modified_time" content="2023-06-28T09:44:40.966Z">
+<meta property="article:modified_time" content="2026-08-19T08:14:05.893Z">
 <meta property="article:author" content="yaoyuan">
 <meta property="article:tag" content="Tools">
 <meta name="twitter:card" content="summary">
@@ -77,7 +77,7 @@
     <title> Git SubModule使用 - yaoyuan </title>
   <meta name="generator" content="Hexo 6.3.0"></head>
 
-  <body>
+  <body class="is-post">
     <div id="page">
       
       <div class="wrapper">
@@ -195,40 +195,41 @@
   </div>
 </div>
 <script>
-//手机打开默认收起菜单
+// 窄屏汉堡菜单；480 与 logo 隐藏断点对齐，避免 380–400 空档
 let navBar = document.getElementById('nav-top')
 let ipt = document.getElementById('ipt')
-let changeBtns = document.getElementsByClassName('changeBtn')
-ipt.checked = document.body.clientWidth < 400? document.body.clientWidth < 380?true:false: true
-navBar.style.right = ipt.checked? "0px": "-240px"
-if(document.body.clientWidth < 380){
-    for(let i = 0;i<changeBtns.length;i++){
-        changeBtns[i].style.display = "none"
+const MOBILE_NAV = 480
+function isMobileNav() {
+    return document.body.clientWidth < MOBILE_NAV
+}
+function layoutNav() {
+    if (!navBar || !ipt) return
+    if (isMobileNav()) {
+        ipt.checked = false
+        navBar.style.right = '-240px'
+    } else {
+        ipt.checked = true
+        navBar.style.right = '0px'
     }
-}else{
-    ipt.addEventListener("click",()=>{
-        if(ipt.checked){
-            navBar.style.right = "0px"
-        }else{
-            navBar.style.right = "-240px"
-        }
+}
+layoutNav()
+window.addEventListener('resize', layoutNav)
+if (ipt) {
+    ipt.addEventListener('click', function () {
+        if (!isMobileNav()) return
+        navBar.style.right = ipt.checked ? '0px' : '-240px'
     })
 }
-// 切换按钮
+// 暗色开关已隐藏，忽略遗留 is_dark，避免整页反色
 const btn=document.querySelector('.switch');
 if(localStorage.getItem('is_dark')==undefined) localStorage.setItem('is_dark','false')
-if(localStorage.getItem('is_dark') == 'true'){
-    btn.classList.add('dark');
-    let a=document.createElement('style');
-    a.id='aa';
-    a.innerHTML='html{background-color:#fff;filter:invert(1);font-size: large;} img{filter:invert(1);}.container div img{filter: blur(var(--blur)) invert(1) !important;}#baiduMap{filter: invert(1) !important}.card .thumb{filter: invert(1)}.circle{filter: invert(1)}#people{filter: invert(1)}';
-    document.head.appendChild(a);
-    localStorage.setItem('is_dark', 'true')
+if (btn) {
+    btn.addEventListener('click',function(){
+        changeStyle()
+    })
 }
-btn.addEventListener('click',function(){
-    changeStyle()
-})
 function changeStyle(){
+    if (!btn) return
     let is_dark = localStorage.getItem('is_dark') == 'true'? true: false;
     if(!is_dark){
         // 切换为暗色主题
@@ -248,6 +249,12 @@ function changeStyle(){
 </script>
 
       </header>
+      <script>
+        window.__yyPjaxLeaves = window.__yyPjaxLeaves || [];
+        window.yyPjaxOnLeave = function (fn) {
+          if (typeof fn === 'function') window.__yyPjaxLeaves.push(fn);
+        };
+      </script>
       <div id="content">
         
     <div id="primary">
@@ -274,16 +281,286 @@ function changeStyle(){
                     <strong class="sidebar-title">
                         目录 
                     </strong>
-                    
+                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#git-submodule-add"><span class="toc-text">git submodule add</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#git-clone%E5%B8%A6%E4%B8%8A%E5%AD%90%E6%A8%A1%E5%9D%97"><span class="toc-text">git clone（带上子模块）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#git-submodule-init-amp-update"><span class="toc-text">git submodule init &amp; update</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8%E5%AD%90%E6%A8%A1%E5%9D%97%E9%87%8C%E5%B9%B2%E6%B4%BB"><span class="toc-text">在子模块里干活</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#git-submodule-update-remote"><span class="toc-text">git submodule update --remote</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#git-submodule-status-x2f-foreach-x2f-sync"><span class="toc-text">git submodule status &#x2F; foreach &#x2F; sync</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#git-rm%E5%88%A0%E9%99%A4%E5%AD%90%E6%A8%A1%E5%9D%97"><span class="toc-text">git rm（删除子模块）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E5%9D%91%E7%9C%9F%E7%9A%84%E4%BC%9A%E8%B8%A9"><span class="toc-text">常见坑（真的会踩）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%9F%E6%9F%A5"><span class="toc-text">速查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A8%E8%8D%90%E5%B7%A5%E4%BD%9C%E6%B5%81"><span class="toc-text">推荐工作流</span></a></li></ol>
                 </div>
               </div>
             
             <div class="post-content">
-            <style>
-  body{
-    background: linear-gradient(150deg,#BEDBDF,#ebf4f5,#ACD1D0) !important;
-}
-</style>
+            <link rel="stylesheet" href="/css/Blog/11.css">
+
+<div class="git-sub-note" data-code-expanded>
+
+<div class="gs-hero">
+<span class="gs-kicker">TOOLS NOTE</span>
+
+<p><strong>本次补全（对照《Git常用命令》把架子填上）</strong>：</p>
+<p>1、补了子模块从加到删的完整链路，只留平时真会用到的部分<br>2、排了点卡片和表格，目录还是 <code>toc: true</code> 那一套<br>3、坑单独拎出来了，这个东西确实比普通命令更容易把自己绕进去</p>
+</div>
+
+<hr class="gs-sep">
+
+<p><strong>一些概念</strong></p>
+<div class="gs-grid">
+<div class="gs-card">
+<strong>子模块是什么</strong>
+<p>一个 Git 仓库嵌在另一个 Git 仓库里。表面上是普通目录，实际上自己有独立的 <code>.git</code>、独立的提交历史。</p>
+</div>
+<div class="gs-card">
+<strong>父仓库记的不是文件</strong>
+<p>父仓库只记录子模块的 <code>path</code>、<code>url</code>，以及当前钉死的那个 <strong>commit SHA</strong>。文件内容不进父仓库。</p>
+</div>
+<div class="gs-card">
+<strong><code>.gitmodules</code></strong>
+<p>父仓库根目录下的清单文件，记录每个子模块的路径、远程地址、可选的跟踪分支。这个文件是要提交的。</p>
+</div>
+<div class="gs-card">
+<strong>gitlink / 160000</strong>
+<p><code>git ls-files --stage</code> 里子模块目录的 mode 是 <code>160000</code>，它指向一次提交，不是一棵文件树。所以 <code>git add lib</code> 加进去的是指针，不是源码。</p>
+</div>
+</div>
+
+<ul>
+<li><code>detached HEAD</code><br>默认 <code>update</code> 完，子模块会停在那个被钉死的 commit 上，<strong>不在分支上</strong>。要改子模块代码，先 <code>git checkout main</code>（或你跟踪的分支），不然提交容易变成野指针。</li>
+<li>和普通目录的差别<br>克隆父仓库时如果没初始化子模块，那个目录常常是空的，看起来像丢文件，其实只是指针还没把内容拉下来。</li>
+</ul>
+<blockquote>
+<p>有点子模块很适合：公共组件库、主题、文档站、第三方源码要跟着版本走。<br>不太建议：改得特别勤、还要和父仓库同一份 PR 一起走的业务代码。那种用 monorepo 或 subtree 更省心。</p>
+</blockquote>
+<hr class="gs-sep">
+
+<p><strong>一些选项</strong></p>
+<blockquote>
+<p><code>--init</code>   第一次把 <code>.gitmodules</code> 里的配置写进本地 <code>.git/config</code><br><code>--recursive</code>   子模块里面还有子模块时，一层层拉完<br><code>--remote</code>   按跟踪分支去拉远程最新，而不是父仓库钉死的那个 SHA<br><code>-b</code>   添加时指定跟踪分支，后面 <code>--remote</code> 才知道追谁<br><code>-f</code> &#x2F; <code>--force</code>   强制，路径被占用或要覆盖时才用<br><code>--merge</code> &#x2F; <code>--rebase</code>   更新子模块时选择合并策略，默认是 checkout 到指定 commit<br><code>--checkout</code>   默认行为，直接把子模块工作区切到目标 commit</p>
+</blockquote>
+<hr class="gs-sep">
+
+<p><strong>它长什么样</strong></p>
+<div class="gs-tree">父仓库
+├── src/
+├── lib/              ← 子模块目录，看起来像普通文件夹
+│   └── ...           ← 其实是另一个独立仓库的工作区
+├── .gitmodules       ← 记录 path / url / branch
+└── .git/
+    └── modules/lib   ← 子模块真正的 git 目录常住这儿</div>
+
+<p><code>.gitmodules</code> 大概长这样：</p>
+<pre class="line-numbers language-ini" data-language="ini"><code class="language-ini">[submodule &quot;lib&quot;]
+	path &#x3D; lib
+	url &#x3D; https:&#x2F;&#x2F;github.com&#x2F;xxx&#x2F;lib.git
+	branch &#x3D; main<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<blockquote>
+<p><code>branch = main</code> 不是必须的，但你后面想用 <code>update --remote</code>，最好写上，不然它可能去追远程默认分支，跟你想的不一致。</p>
+</blockquote>
+<h2 id="git-submodule-add"><a href="#git-submodule-add" class="headerlink" title="git submodule add"></a>git submodule add</h2><p>把别人的仓库挂进来，最常用的就是这一条。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule add &lt;远程网址&gt; &lt;本地目录&gt;
+git submodule add -b main https:&#x2F;&#x2F;github.com&#x2F;xxx&#x2F;lib.git lib
+
+git add .gitmodules lib
+git commit -m &quot;add lib submodule&quot;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<ul>
+<li>执行完会改三样东西：<code>.gitmodules</code>、<code>.git/config</code>、以及工作区里的那个目录</li>
+<li>路径已经被占用就加不进去，先挪开或换个目录名</li>
+<li>添加完记得把 <code>.gitmodules</code> 和子模块路径一起提交，少交一个，别人拉下来是空的</li>
+</ul>
+<blockquote>
+<p><code>git submodule add &lt;url&gt;</code> 不写路径的话，会用仓库名当目录名</p>
+</blockquote>
+<h2 id="git-clone带上子模块"><a href="#git-clone（带上子模块）" class="headerlink" title="git clone（带上子模块）"></a>git clone（带上子模块）</h2><p>普通 <code>git clone</code> <strong>不会</strong>把子模块内容拉下来，目录在，货不在。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git clone --recurse-submodules &lt;远程网址&gt;
+git clone --recurse-submodules -b &lt;分支&gt; &lt;远程网址&gt; &lt;本地目录&gt;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<p>已经 clone 完才想起来？补这两步：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule init
+git submodule update
+# 等价于：
+git submodule update --init --recursive<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<blockquote>
+<p>新 Git 还可以：<code>git clone --recursive</code>，和 <code>--recurse-submodules</code> 一个意思。<br>CI 里也要开 recursive，不然构建机上子模块目录是空的，一跑就炸。</p>
+</blockquote>
+<h2 id="git-submodule-init-amp-update"><a href="#git-submodule-init-amp-update" class="headerlink" title="git submodule init &amp; update"></a>git submodule init &amp; update</h2><p>日常同步，这两条是核心。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule init
+# 把 .gitmodules 登记进本地 config，还没拉代码
+
+git submodule update
+# 按父仓库记录的 SHA，把子模块 checkout 到那一次提交
+
+git submodule update --init --recursive
+# 最常用：没初始化就初始化，有嵌套就递归，一次到位<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<ul>
+<li><code>update</code> 默认是 <strong>钉死版本</strong>，不是最新 main</li>
+<li>父仓库 <code>git pull</code> 之后，如果子模块指针变了，还要再 <code>update</code> 一次，否则你本地子模块还停在旧 SHA 上</li>
+<li>想 checkout 时自动带着子模块走：</li>
+</ul>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git config submodule.recurse true
+git checkout --recurse-submodules &lt;分支&gt;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<h2 id="在子模块里干活"><a href="#在子模块里干活" class="headerlink" title="在子模块里干活"></a>在子模块里干活</h2><p>这个顺序一定要记住，反了同事就拉不到你的提交。</p>
+<div class="gs-flow">
+<div class="gs-step"><span class="gs-num">1</span><p>进子模块，先挂到真正的分支上，别在 detached HEAD 上直接改</p></div>
+<div class="gs-step"><span class="gs-num">2</span><p>改完：<code>add / commit / push</code>，先把子模块自己推到远程</p></div>
+<div class="gs-step"><span class="gs-num">3</span><p>回到父仓库，<code>git add lib</code>，提交这个新的 SHA 指针</p></div>
+<div class="gs-step"><span class="gs-num">4</span><p>再 <code>git push</code> 父仓库。别人 pull 父仓库 + update，才能对上你那次提交</p></div>
+</div>
+
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">cd lib
+git checkout main
+# 改代码...
+git add .
+git commit -m &quot;fix: xxx&quot;
+git push
+
+cd ..
+git add lib
+git commit -m &quot;bump lib to xxx&quot;
+git push<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<div class="gs-pit">
+<strong>最常见的翻车</strong>
+<p>子模块 commit 了但没 push，父仓库却先把新 SHA 推上去了。别人 <code>update</code> 时去远程找这个 commit，找不到，直接报错。先推子模块，再推父仓库。</p>
+</div>
+
+<h2 id="git-submodule-update-remote"><a href="#git-submodule-update-remote" class="headerlink" title="git submodule update --remote"></a>git submodule update <code>--remote</code></h2><p>想把子模块从“钉死的旧 SHA”赶到跟踪分支的最新提交。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule update --remote
+git submodule update --remote --merge
+git submodule update --remote lib<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<ul>
+<li>它看的是 <code>.gitmodules</code> 里的 <code>branch</code>，没有就用远程默认分支</li>
+<li>跑完工作区变了，<strong>还要在父仓库再 commit 一次</strong>，否则只是你本地新了</li>
+<li>指定跟踪分支：</li>
+</ul>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule set-branch -b main -- lib
+git submodule set-url lib https:&#x2F;&#x2F;github.com&#x2F;xxx&#x2F;lib.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<blockquote>
+<p>更稳妥的做法其实是进子模块里自己 <code>pull</code>，看一眼 diff，确认没问题再回到父仓库提交指针。<code>--remote</code> 省事，但你不一定知道它拉到了哪。</p>
+</blockquote>
+<h2 id="git-submodule-status-x2f-foreach-x2f-sync"><a href="#git-submodule-status-x2F-foreach-x2F-sync" class="headerlink" title="git submodule status &#x2F; foreach &#x2F; sync"></a>git submodule status &#x2F; foreach &#x2F; sync</h2><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule status
+# 前面带空格：和父仓库记录一致
+# 前面带 + ：本地子模块 SHA 和父仓库不一致（改过还没在父仓库提交，或还没 update）
+# 前面带 - ：还没初始化
+# 后面带 (heads&#x2F;main) 之类：当前在某分支上，没有则多半是 detached
+
+git submodule foreach --recursive git status
+git submodule foreach --recursive git pull
+
+git submodule sync --recursive
+# .gitmodules 里的 url 改了，用它同步到 .git&#x2F;config<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<blockquote>
+<p><code>foreach</code> 很好用，批量给所有子模块跑同一条命令，嵌套的记得加 <code>--recursive</code></p>
+</blockquote>
+<h2 id="git-rm删除子模块"><a href="#git-rm（删除子模块）" class="headerlink" title="git rm（删除子模块）"></a>git rm（删除子模块）</h2><p>不要只删目录，那会留下一堆残渣。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">git submodule deinit -f lib
+git rm -f lib
+rm -rf .git&#x2F;modules&#x2F;lib
+git commit -m &quot;remove lib submodule&quot;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<ul>
+<li><code>deinit</code>：卸本地 checkout，清 <code>.git/config</code> 里对应项</li>
+<li><code>git rm</code>：从索引和 <code>.gitmodules</code> 里拿掉</li>
+<li>最后清 <code>.git/modules/lib</code>，不然以后同名路径再加回来可能很怪</li>
+</ul>
+<p>老 Git 没有 <code>deinit</code> 的话，手工活更多：改 <code>.gitmodules</code>、改 <code>.git/config</code>、<code>git rm --cached</code>、再删目录。能升 Git 就升。</p>
+<h2 id="常见坑真的会踩"><a href="#常见坑（真的会踩）" class="headerlink" title="常见坑（真的会踩）"></a>常见坑（真的会踩）</h2><div class="gs-pit">
+<strong>1. clone 完目录是空的</strong>
+<p>漏了 <code>--recurse-submodules</code>。补 <code>git submodule update --init --recursive</code>。</p>
+</div>
+
+<div class="gs-pit">
+<strong>2. 父仓库 pull 了，子模块还是旧的</strong>
+<p><code>git pull</code> 只更新指针，不自动把子模块内容切过去。再跑一次 <code>update</code>，或者打开 <code>submodule.recurse</code>。</p>
+</div>
+
+<div class="gs-pit">
+<strong>3. detached HEAD 上直接提交</strong>
+<p>提交悬在空中，一 <code>update</code> 就丢。先 checkout 到分支，再改再推。</p>
+</div>
+
+<div class="gs-pit">
+<strong>4. 只推了父仓库，子模块新 commit 还在本地</strong>
+<p>别人拿到新 SHA，远程没有对应对象。顺序永远是：子模块 push → 父仓库 commit 指针 → 父仓库 push。</p>
+</div>
+
+<div class="gs-pit">
+<strong>5. 换分支后子模块又乱了</strong>
+<p>A 分支有这个子模块，B 分支没有，来回切会留下脏目录。切分支用 <code>git checkout --recurse-submodules</code>，实在乱了就 <code>deinit</code> 再 <code>update --init</code>。</p>
+</div>
+
+<div class="gs-ok">
+<strong>一个省心配置</strong>
+<p><code>git config --global submodule.recurse true</code>，之后 <code>checkout</code> / <code>pull</code> 会尽量带着子模块一起走。不是万能，但少打很多字。</p>
+</div>
+
+<h2 id="速查"><a href="#速查" class="headerlink" title="速查"></a>速查</h2><table>
+<thead>
+<tr>
+<th>你想做的事</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>添加子模块</td>
+<td><code>git submodule add -b main &lt;url&gt; &lt;path&gt;</code></td>
+</tr>
+<tr>
+<td>克隆时一并拉下</td>
+<td><code>git clone --recurse-submodules &lt;url&gt;</code></td>
+</tr>
+<tr>
+<td>已有仓库补初始化</td>
+<td><code>git submodule update --init --recursive</code></td>
+</tr>
+<tr>
+<td>同步到父仓库记录的 SHA</td>
+<td><code>git submodule update</code></td>
+</tr>
+<tr>
+<td>追跟踪分支最新</td>
+<td><code>git submodule update --remote</code></td>
+</tr>
+<tr>
+<td>看每个子模块状态</td>
+<td><code>git submodule status</code></td>
+</tr>
+<tr>
+<td>批量执行</td>
+<td><code>git submodule foreach --recursive &lt;cmd&gt;</code></td>
+</tr>
+<tr>
+<td>远程地址改了</td>
+<td><code>git submodule sync --recursive</code></td>
+</tr>
+<tr>
+<td>删掉</td>
+<td><code>git submodule deinit -f &lt;path&gt;</code> + <code>git rm -f &lt;path&gt;</code></td>
+</tr>
+</tbody></table>
+<h2 id="推荐工作流"><a href="#推荐工作流" class="headerlink" title="推荐工作流"></a>推荐工作流</h2><p>不想每次都想“我现在到底在哪一层仓库”，就按这个来：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"># 拉项目
+git clone --recurse-submodules &lt;url&gt;
+git pull
+git submodule update --init --recursive
+
+# 改公共库
+cd lib &amp;&amp; git checkout main &amp;&amp; git pull
+# ... 改 ...
+git add . &amp;&amp; git commit -m &quot;xxx&quot; &amp;&amp; git push
+cd .. &amp;&amp; git add lib &amp;&amp; git commit -m &quot;bump lib&quot; &amp;&amp; git push
+
+# 只想跟着父仓库走，不改子模块
+git pull
+git submodule update --init --recursive<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<blockquote>
+<p>记住一句话就够了：<strong>父仓库存的是指针，子模块才是代码。</strong><br>改代码去子模块里改；给别人用，就把这个指针在父仓库里往前挪一格。</p>
+</blockquote>
+</div>
+
             </div>
           
 
@@ -342,7 +619,7 @@ function changeStyle(){
     
         2022-10 至
     
-    2026-08
+    2026-11
     <div
       style="display:inline-block;"
     ></div>
@@ -355,7 +632,7 @@ function changeStyle(){
 <script type="text/javascript">
   function show_runtime(){
     window.setTimeout("show_runtime()",1000);
-    X=new Date("10/14/2022");
+    X=new Date("2022-10-14T00:00:00+08:00");
     Y=new Date();T=(Y.getTime()-X.getTime());
     M=24*60*60*1000;
     a=T/M;
@@ -383,15 +660,6 @@ function changeStyle(){
 
     
 
-
-
-
-  
-    <script type="text/javascript" src="/lib/jquery/jquery-3.1.1.min.js"></script>
-  
-
-  
-
     <script type="text/javascript" src="/js/theme/theme.js?v=1.1"></script>
 <script type="text/javascript" src="/js/Plugins/bootstrap.js?v=1.1"></script>
 <!--<script type="text/javascript" src="/js/Plugins/fish.js"></script>页底鱼池-->
@@ -406,12 +674,14 @@ function changeStyle(){
         </style>
         <script>
             window.imageLazyLoadSetting = {
-                isSPA: false,
+                isSPA: true,
                 preloadRatio: 3,
                 processImages: null,
             };
         </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(r){r.imageLazyLoadSetting.processImages=t;var e=r.imageLazyLoadSetting.isSPA,n=r.imageLazyLoadSetting.preloadRatio||1,c=a();function a(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(){e&&(c=a());for(var t,o=0;o<c.length;o++)0<=(t=(t=c[o]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(r.innerHeight*n||document.documentElement.clientHeight*n)&&function(){var t,e,n,a,i=c[o];e=function(){c=c.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(n=new Image,a=t.getAttribute("data-original"),n.onload=function(){t.src=a,t.removeAttribute("data-original"),e&&e()},t.src!==a&&(n.src=a))}()}function i(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",i),r.addEventListener("resize",i),r.addEventListener("orientationchange",i)}(this);</script></body>
   <script type="text/javascript" src="\js\theme\dog.js"></script>
+  <script type="text/javascript" src="\js\theme\dog-talk.js"></script>
+  <script type="text/javascript" src="/js/theme/nav.js?v=pjax4"></script>
   
   
     <script type="text/javascript" src="/lib/codeBlock/clipboard.min.js"></script>

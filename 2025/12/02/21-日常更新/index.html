@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
   <head>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/js/Plugins/jquery-3.6.0.min.js"></script>
     
 <meta charset="UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -13,7 +13,7 @@
 
 
 
-  <meta name="description" content="2025"/>
+  <meta name="description" content="日常更新"/>
 
 
 
@@ -38,13 +38,13 @@
 
 <meta name="description" content="日常更新">
 <meta property="og:type" content="article">
-<meta property="og:title" content="2025">
+<meta property="og:title" content="日常更新">
 <meta property="og:url" content="https://yaoyuan.vip/2025/12/02/21-%E6%97%A5%E5%B8%B8%E6%9B%B4%E6%96%B0/index.html">
 <meta property="og:site_name" content="yaoyuan">
 <meta property="og:description" content="日常更新">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-12-02T05:42:34.000Z">
-<meta property="article:modified_time" content="2026-05-21T08:50:35.726Z">
+<meta property="article:modified_time" content="2026-08-19T08:14:05.895Z">
 <meta property="article:author" content="yaoyuan">
 <meta property="article:tag" content="小情绪">
 <meta name="twitter:card" content="summary">
@@ -74,10 +74,10 @@
     <script type="text/javascript" src="\js\theme\funnyTitle.js"></script>
     
     <link href="https://use.fontawesome.com/releases/v5.0.4/css/all.css" rel="stylesheet">
-    <title> 2025 - yaoyuan </title>
+    <title> 日常更新 - yaoyuan </title>
   <meta name="generator" content="Hexo 6.3.0"></head>
 
-  <body>
+  <body class="is-post">
     <div id="page">
       
       <div class="wrapper">
@@ -195,40 +195,41 @@
   </div>
 </div>
 <script>
-//手机打开默认收起菜单
+// 窄屏汉堡菜单；480 与 logo 隐藏断点对齐，避免 380–400 空档
 let navBar = document.getElementById('nav-top')
 let ipt = document.getElementById('ipt')
-let changeBtns = document.getElementsByClassName('changeBtn')
-ipt.checked = document.body.clientWidth < 400? document.body.clientWidth < 380?true:false: true
-navBar.style.right = ipt.checked? "0px": "-240px"
-if(document.body.clientWidth < 380){
-    for(let i = 0;i<changeBtns.length;i++){
-        changeBtns[i].style.display = "none"
+const MOBILE_NAV = 480
+function isMobileNav() {
+    return document.body.clientWidth < MOBILE_NAV
+}
+function layoutNav() {
+    if (!navBar || !ipt) return
+    if (isMobileNav()) {
+        ipt.checked = false
+        navBar.style.right = '-240px'
+    } else {
+        ipt.checked = true
+        navBar.style.right = '0px'
     }
-}else{
-    ipt.addEventListener("click",()=>{
-        if(ipt.checked){
-            navBar.style.right = "0px"
-        }else{
-            navBar.style.right = "-240px"
-        }
+}
+layoutNav()
+window.addEventListener('resize', layoutNav)
+if (ipt) {
+    ipt.addEventListener('click', function () {
+        if (!isMobileNav()) return
+        navBar.style.right = ipt.checked ? '0px' : '-240px'
     })
 }
-// 切换按钮
+// 暗色开关已隐藏，忽略遗留 is_dark，避免整页反色
 const btn=document.querySelector('.switch');
 if(localStorage.getItem('is_dark')==undefined) localStorage.setItem('is_dark','false')
-if(localStorage.getItem('is_dark') == 'true'){
-    btn.classList.add('dark');
-    let a=document.createElement('style');
-    a.id='aa';
-    a.innerHTML='html{background-color:#fff;filter:invert(1);font-size: large;} img{filter:invert(1);}.container div img{filter: blur(var(--blur)) invert(1) !important;}#baiduMap{filter: invert(1) !important}.card .thumb{filter: invert(1)}.circle{filter: invert(1)}#people{filter: invert(1)}';
-    document.head.appendChild(a);
-    localStorage.setItem('is_dark', 'true')
+if (btn) {
+    btn.addEventListener('click',function(){
+        changeStyle()
+    })
 }
-btn.addEventListener('click',function(){
-    changeStyle()
-})
 function changeStyle(){
+    if (!btn) return
     let is_dark = localStorage.getItem('is_dark') == 'true'? true: false;
     if(!is_dark){
         // 切换为暗色主题
@@ -248,6 +249,12 @@ function changeStyle(){
 </script>
 
       </header>
+      <script>
+        window.__yyPjaxLeaves = window.__yyPjaxLeaves || [];
+        window.yyPjaxOnLeave = function (fn) {
+          if (typeof fn === 'function') window.__yyPjaxLeaves.push(fn);
+        };
+      </script>
       <div id="content">
         
     <div id="primary">
@@ -256,7 +263,7 @@ function changeStyle(){
     <header class="post-header">
       <h1 class="post-title">
         
-          2025
+          日常更新
         
       </h1>
 
@@ -270,7 +277,7 @@ function changeStyle(){
     
             
             <div class="post-content">
-            <link rel="stylesheet" href="/css/Blog/21-.css">
+            <link rel="stylesheet" href="/css/Blog/21.css">
 <link href="\js\Plugins\font-awesome.min.css" rel="stylesheet">
 
 <div class="over-flash">
@@ -371,7 +378,7 @@ function changeStyle(){
     
       <a class="prev" href="/2025/12/03/22-%E9%B9%A6%E9%B9%89%E8%AE%B0/">
         <i class="iconfont icon-left"></i>
-        <span class="prev-text nav-default">2025</span>
+        <span class="prev-text nav-default">鹦鹉记</span>
         <span class="prev-text nav-mobile">上一篇</span>
       </a>
     
@@ -410,7 +417,7 @@ function changeStyle(){
     
         2022-10 至
     
-    2026-08
+    2026-11
     <div
       style="display:inline-block;"
     ></div>
@@ -423,7 +430,7 @@ function changeStyle(){
 <script type="text/javascript">
   function show_runtime(){
     window.setTimeout("show_runtime()",1000);
-    X=new Date("10/14/2022");
+    X=new Date("2022-10-14T00:00:00+08:00");
     Y=new Date();T=(Y.getTime()-X.getTime());
     M=24*60*60*1000;
     a=T/M;
@@ -451,15 +458,6 @@ function changeStyle(){
 
     
 
-
-
-
-  
-    <script type="text/javascript" src="/lib/jquery/jquery-3.1.1.min.js"></script>
-  
-
-  
-
     <script type="text/javascript" src="/js/theme/theme.js?v=1.1"></script>
 <script type="text/javascript" src="/js/Plugins/bootstrap.js?v=1.1"></script>
 <!--<script type="text/javascript" src="/js/Plugins/fish.js"></script>页底鱼池-->
@@ -474,12 +472,14 @@ function changeStyle(){
         </style>
         <script>
             window.imageLazyLoadSetting = {
-                isSPA: false,
+                isSPA: true,
                 preloadRatio: 3,
                 processImages: null,
             };
         </script><script>window.addEventListener("load",function(){var t=/\.(gif|jpg|jpeg|tiff|png)$/i,r=/^data:image\/[a-z]+;base64,/;Array.prototype.slice.call(document.querySelectorAll("img[data-original]")).forEach(function(a){var e=a.parentNode;"A"===e.tagName&&(e.href.match(t)||e.href.match(r))&&(e.href=a.dataset.original)})});</script><script>!function(r){r.imageLazyLoadSetting.processImages=t;var e=r.imageLazyLoadSetting.isSPA,n=r.imageLazyLoadSetting.preloadRatio||1,c=a();function a(){var t=Array.prototype.slice.call(document.querySelectorAll("img[data-original]")),e=Array.prototype.slice.call(document.querySelectorAll("[bg-lazy]"));return t.concat(e)}function t(){e&&(c=a());for(var t,o=0;o<c.length;o++)0<=(t=(t=c[o]).getBoundingClientRect()).bottom&&0<=t.left&&t.top<=(r.innerHeight*n||document.documentElement.clientHeight*n)&&function(){var t,e,n,a,i=c[o];e=function(){c=c.filter(function(t){return i!==t}),r.imageLazyLoadSetting.onImageLoaded&&r.imageLazyLoadSetting.onImageLoaded(i)},(t=i).hasAttribute("bg-lazy")?(t.removeAttribute("bg-lazy"),e&&e()):(n=new Image,a=t.getAttribute("data-original"),n.onload=function(){t.src=a,t.removeAttribute("data-original"),e&&e()},t.src!==a&&(n.src=a))}()}function i(){clearTimeout(t.tId),t.tId=setTimeout(t,500)}t(),document.addEventListener("scroll",i),r.addEventListener("resize",i),r.addEventListener("orientationchange",i)}(this);</script></body>
   <script type="text/javascript" src="\js\theme\dog.js"></script>
+  <script type="text/javascript" src="\js\theme\dog-talk.js"></script>
+  <script type="text/javascript" src="/js/theme/nav.js?v=pjax4"></script>
   
   
     <script type="text/javascript" src="/lib/codeBlock/clipboard.min.js"></script>

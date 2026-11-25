@@ -1,3 +1,163 @@
+@property --home-bg-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 150deg;
+}
+@property --home-c1 {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #f6f7e6;
+}
+@property --home-c2 {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #dafffc;
+}
+@property --home-c3 {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #dafffc;
+}
+
+/* 首页背景：每套色转一圈（24s）再淡入下一套（8s），八套接龙循环 */
+body {
+    --home-bg-angle: 150deg;
+    --home-c1: #f6f7e6;
+    --home-c2: #dafffc;
+    --home-c3: #dafffc;
+    background-color: #f6f7e6;
+    background-image: linear-gradient(var(--home-bg-angle), var(--home-c1), var(--home-c2), var(--home-c3));
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    animation: home-bg-cycle 256s linear infinite;
+}
+
+@keyframes home-bg-cycle {
+    /* 1 柠檬薄荷 */
+    0% {
+        --home-bg-angle: 150deg;
+        --home-c1: #f6f7e6;
+        --home-c2: #dafffc;
+        --home-c3: #dafffc;
+    }
+    9.375% {
+        --home-bg-angle: 510deg;
+        --home-c1: #f6f7e6;
+        --home-c2: #dafffc;
+        --home-c3: #dafffc;
+    }
+    /* 2 薄荷腮红 */
+    12.5% {
+        --home-bg-angle: 510deg;
+        --home-c1: #dafffc;
+        --home-c2: #ffdbdb;
+        --home-c3: #ffdbdb;
+    }
+    21.875% {
+        --home-bg-angle: 870deg;
+        --home-c1: #dafffc;
+        --home-c2: #ffdbdb;
+        --home-c3: #ffdbdb;
+    }
+    /* 3 腮红蜜桃 */
+    25% {
+        --home-bg-angle: 870deg;
+        --home-c1: #ffdbdb;
+        --home-c2: #f9efd5;
+        --home-c3: #f9efd5;
+    }
+    34.375% {
+        --home-bg-angle: 1230deg;
+        --home-c1: #ffdbdb;
+        --home-c2: #f9efd5;
+        --home-c3: #f9efd5;
+    }
+    /* 4 蜜桃雾玫瑰 */
+    37.5% {
+        --home-bg-angle: 1230deg;
+        --home-c1: #f9efd5;
+        --home-c2: #f3d2d2;
+        --home-c3: #f3d2d2;
+    }
+    46.875% {
+        --home-bg-angle: 1590deg;
+        --home-c1: #f9efd5;
+        --home-c2: #f3d2d2;
+        --home-c3: #f3d2d2;
+    }
+    /* 5 玫瑰丁香 */
+    50% {
+        --home-bg-angle: 1590deg;
+        --home-c1: #f3d2d2;
+        --home-c2: #e9d6f0;
+        --home-c3: #e9d6f0;
+    }
+    59.375% {
+        --home-bg-angle: 1950deg;
+        --home-c1: #f3d2d2;
+        --home-c2: #e9d6f0;
+        --home-c3: #e9d6f0;
+    }
+    /* 6 丁香青瓷 */
+    62.5% {
+        --home-bg-angle: 1950deg;
+        --home-c1: #e9d6f0;
+        --home-c2: #cfe8e6;
+        --home-c3: #cfe8e6;
+    }
+    71.875% {
+        --home-bg-angle: 2310deg;
+        --home-c1: #e9d6f0;
+        --home-c2: #cfe8e6;
+        --home-c3: #cfe8e6;
+    }
+    /* 7 青瓷天空 */
+    75% {
+        --home-bg-angle: 2310deg;
+        --home-c1: #cfe8e6;
+        --home-c2: #b9e2ea;
+        --home-c3: #b9e2ea;
+    }
+    84.375% {
+        --home-bg-angle: 2670deg;
+        --home-c1: #cfe8e6;
+        --home-c2: #b9e2ea;
+        --home-c3: #b9e2ea;
+    }
+    /* 8 天空樱雪 */
+    87.5% {
+        --home-bg-angle: 2670deg;
+        --home-c1: #b9e2ea;
+        --home-c2: #f6eaea;
+        --home-c3: #f6f7e6;
+    }
+    96.875% {
+        --home-bg-angle: 3030deg;
+        --home-c1: #b9e2ea;
+        --home-c2: #f6eaea;
+        --home-c3: #f6f7e6;
+    }
+    /* 角度接回 150deg，避免循环时倒转 */
+    96.876% {
+        --home-bg-angle: 150deg;
+        --home-c1: #b9e2ea;
+        --home-c2: #f6eaea;
+        --home-c3: #f6f7e6;
+    }
+    100% {
+        --home-bg-angle: 150deg;
+        --home-c1: #f6f7e6;
+        --home-c2: #dafffc;
+        --home-c3: #dafffc;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}
+
 .container{
     /* 随眼睛动的小人儿~ */
     width: 100%;
@@ -39,5 +199,222 @@
     position: inherit;
 } */
 #colophon:before {
+    display: none !important;
+}
+
+.danmaku-fill-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 150px;
+    z-index: 30;
+    width: 110px;
+    height: 110px;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    background: none;
+    box-shadow: none;
+    cursor: pointer;
+    overflow: visible;
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    color: inherit;
+}
+
+.danmaku-fill-btn .danmaku-orb {
+    transform: scale(0.55);
+    transform-origin: top left;
+}
+
+@media only screen and (max-width: 750px) {
+    .danmaku-fill-btn {
+        display: none;
+    }
+}
+
+.danmaku-orb {
+    position: relative;
+    display: block;
+    width: 200px;
+    height: 200px;
+}
+
+.danmaku-orb-float {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: bubble 4s ease-in-out infinite;
+}
+
+/* 与 Crush 页 .bubble 完全一致；span 必须 block，否则宽高不生效高光画不出来 */
+.danmaku-orb-bubble {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 75% 30%,#fff 5px,#ff21c0 8%,#5b5b5b 60%,#ff21c0 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 20px #fff,
+        inset 10px 0 46px #eaf5fc,
+        inset 80px 0 60px #efcde6,
+        inset -20px -60px 100px #f9f6de,
+        inset 0 50px 140px #f9f6de,
+        0 0 90px #fff;
+}
+
+.danmaku-orb-text {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    color: #fff;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    pointer-events: none;
+}
+
+.danmaku-orb-ground {
+    background-color: rgba(0,0,0,0.15);
+    width: 150px;
+    height: 40px;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    margin-left: -75px;
+    bottom: -100px;
+    filter: blur(1px);
+    pointer-events: none;
+    animation: shadow 4s ease-in-out infinite;
+}
+
+@keyframes bubble {
+    0%,100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-80px);
+    }
+}
+
+@keyframes shadow {
+    0%,100%{
+        transform: scale(0.5);
+    }
+    50%{
+        transform: scale(1);
+    }
+}
+
+.danmaku-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 16;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.danmaku-item {
+    position: absolute;
+    left: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 70vw;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    animation-name: danmaku-fly;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+.danmaku-nick {
+    opacity: 0.72;
+    font-size: 0.82em;
+    font-weight: 500;
+}
+
+.danmaku-nick::after {
+    content: " · ";
+}
+
+@keyframes danmaku-fly {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100vw - 100%)); }
+}
+
+.danmaku-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(28, 22, 18, 0.38);
+}
+
+.danmaku-modal.is-open {
+    display: flex;
+}
+
+.danmaku-dialog {
+    position: relative;
+    width: min(560px, 100%);
+    max-height: min(78vh, 560px);
+    overflow: auto;
+    padding: 28px 24px 16px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 60px rgba(40, 28, 18, 0.22);
+}
+
+.danmaku-dialog h2 {
+    margin: 0 0 14px;
+    font-size: 1.2em;
+    letter-spacing: 0.16em;
+}
+
+.danmaku-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.06);
+    font-size: 22px;
+    line-height: 32px;
+    cursor: pointer;
+}
+
+#danmaku-twikoo,
+#twikoo {
+    min-height: 160px;
+}
+
+.danmaku-dialog .tk-comments-container,
+.danmaku-dialog .tk-comments-title,
+.danmaku-dialog .tk-footer,
+.danmaku-dialog .tk-pagination,
+.danmaku-dialog .tk-expand {
     display: none !important;
 }
