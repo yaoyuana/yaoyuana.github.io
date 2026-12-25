@@ -466,6 +466,15 @@ p {
   text-align: justify;
 }
 
+html {
+  max-width: 100%;
+}
+
+@media not screen and (min-width: 1421px) {
+  html {
+    overflow-x: hidden;
+  }
+}
 body {
   cursor: url("/images/mouse/normal.cur"), default;
 }
@@ -492,6 +501,7 @@ body {
   vertical-align: baseline;
   background: linear-gradient(150deg, #f6f7e6, #dafffc);
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 img {
@@ -658,6 +668,12 @@ canvas:not(#ribbon-canvas), #web_bg {
   font-family: "Harmony_Regular";
   src: url("/font/HarmonyOS_Sans_SC_Regular.ttf") format("truetype");
 }
+#page img[data-original] {
+  object-fit: none !important;
+  object-position: center !important;
+  animation: none !important;
+}
+
 #content {
   margin: 0 auto;
   width: 90%;
@@ -718,37 +734,27 @@ canvas:not(#ribbon-canvas), #web_bg {
 .tree {
   width: 15px;
   height: 30px;
-  /* 开启3D */
   transform-style: preserve-3d;
-  /* 执行动画 */
   animation: spin 2s linear infinite;
 }
 
-/* 星星 */
 .tree-star {
-  /* 定义线条 */
   stroke: #f5e0a3;
-  /* 设置虚线：虚线长度 间距 */
   stroke-dasharray: 1000 1000;
   width: 32px;
   height: 32px;
-  /* 星星发光效果 */
   filter: drop-shadow(0 0 10px #b2c7e2);
-  /* 绝对定位 */
   position: absolute;
   left: 50%;
   transform: translate(-50%, 0);
-  /* 执行动画 */
   animation: stroke 1s calc(var(--delay) * 0.95 * 0.05s) backwards;
 }
 
-/* 圣诞树旋转 */
 @keyframes spin {
   to {
     transform: rotateY(360deg);
   }
 }
-/* 星星出现 */
 @keyframes stroke {
   from {
     stroke-dashoffset: -1000;
@@ -949,6 +955,43 @@ canvas:not(#ribbon-canvas), #web_bg {
   background-color: rgb(0, 140, 255);
 }
 
+.dog-bubble {
+  position: fixed;
+  z-index: 10050;
+  max-width: 220px;
+  padding: 8px 12px 9px;
+  background: #fffdf6;
+  border: 2px solid #9a5838;
+  border-radius: 14px 14px 14px 4px;
+  color: #5a3b2e;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  box-shadow: 3px 3px 0 rgba(154, 88, 56, 0.18);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dog-bubble.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dog-bubble-text {
+  margin: 0;
+}
+
+html.is-pjaxing #content {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+#content {
+  transition: opacity 0.15s ease;
+}
+
 .header {
   padding: 20px 20px;
 }
@@ -967,11 +1010,20 @@ canvas:not(#ribbon-canvas), #web_bg {
   }
 }
 #masthead {
-  z-index: 9;
+  position: fixed;
+  z-index: 40;
   top: 0;
   right: 0;
   left: 0;
+  width: 100%;
+  background: none;
+  backdrop-filter: saturate(1.1) blur(16px);
+  -webkit-backdrop-filter: saturate(1.1) blur(16px);
   box-shadow: 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+#page {
+  padding-top: 65px;
 }
 
 .site-header-inner {
@@ -1059,6 +1111,15 @@ canvas:not(#ribbon-canvas), #web_bg {
   display: inline-block;
 }
 
+@media screen and (min-width: 480px) {
+  #nav-top {
+    right: 0;
+  }
+  #nav-top input,
+#nav-top > span {
+    display: none;
+  }
+}
 .posts {
   margin-bottom: 10px;
   border-bottom: 1px solid #eee;
@@ -1500,12 +1561,199 @@ canvas:not(#ribbon-canvas), #web_bg {
   top: -0.5em;
 }
 
+.tod-clock {
+  position: relative;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.tod-badge {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 2px;
+  cursor: pointer;
+  outline: none;
+}
+
+.tod-temp {
+  min-height: 1.1em;
+  margin-bottom: 4px;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.tod-temp:empty {
+  display: none;
+  margin: 0;
+}
+
+.tod-pic {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  opacity: 0;
+  transform: scale(0.86);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.tod-badge[data-icon=morning] .tod-morning,
+.tod-badge[data-icon=noon] .tod-noon,
+.tod-badge[data-icon=evening] .tod-evening,
+.tod-badge[data-icon=clear-day] .tod-clear-day,
+.tod-badge[data-icon=clear-night] .tod-clear-night,
+.tod-badge[data-icon=partly] .tod-partly,
+.tod-badge[data-icon=partly-night] .tod-partly-night,
+.tod-badge[data-icon=overcast] .tod-overcast,
+.tod-badge[data-icon=fog] .tod-fog,
+.tod-badge[data-icon=drizzle] .tod-drizzle,
+.tod-badge[data-icon=rain] .tod-rain,
+.tod-badge[data-icon=snow] .tod-snow,
+.tod-badge[data-icon=storm] .tod-storm {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tod-badge[data-icon=morning] .tod-sun {
+  animation: tod-bob 3s ease-in-out infinite;
+}
+
+.tod-badge[data-icon=noon] .tod-rays,
+.tod-badge[data-icon=clear-day] .tod-rays {
+  transform-origin: 18px 18px;
+  animation: tod-spin 16s linear infinite;
+}
+
+.tod-badge[data-icon=evening] .tod-star,
+.tod-badge[data-icon=clear-night] .tod-star {
+  animation: tod-twinkle 2.2s ease-in-out infinite;
+}
+
+.tod-badge[data-icon=evening] .tod-star-2,
+.tod-badge[data-icon=clear-night] .tod-star-2 {
+  animation-delay: 0.8s;
+}
+
+.tod-badge[data-icon=rain] .tod-drop,
+.tod-badge[data-icon=drizzle] .tod-drop {
+  animation: tod-drip 1.4s ease-in-out infinite;
+}
+
+.tod-badge[data-icon=snow] .tod-flake {
+  animation: tod-bob 2.4s ease-in-out infinite;
+}
+
+.tod-badge[data-icon=storm] .tod-bolt {
+  animation: tod-twinkle 0.9s ease-in-out infinite;
+}
+
+.tod-tip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  width: 168px;
+  padding: 10px 12px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 2px 8px 18px rgba(80, 70, 60, 0.12);
+  text-align: left;
+  color: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 45;
+}
+
+.tod-badge:hover .tod-tip,
+.tod-badge:focus .tod-tip,
+.tod-badge:focus-within .tod-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+.tod-tip-place {
+  font-size: 0.72em;
+  letter-spacing: 0.12em;
+  opacity: 0.55;
+}
+
+.tod-tip-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+#tod-tip-temp {
+  font-size: 1.45em;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.78);
+}
+
+#tod-tip-desc {
+  font-size: 0.86em;
+}
+
+.tod-tip-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78em;
+  line-height: 1.7;
+}
+
+.tod-tip-row span {
+  opacity: 0.5;
+}
+
+.tod-tip-row b {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+@keyframes tod-bob {
+  0%, 100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes tod-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tod-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes tod-drip {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+}
 .time {
   width: 100%;
   height: 28px;
   overflow: hidden;
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .column,
@@ -1571,41 +1819,80 @@ canvas:not(#ribbon-canvas), #web_bg {
   display: none;
 }
 
-#moocBox {
-  -moz-border-radius: 8px;
-  -webkit-border-radius: 8px;
-  border-radius: 8px;
-  box-shadow: 2px 2px 10px #ababab;
-  margin: 50px auto 0;
-  text-align: left;
-}
-
+.commits-box,
 #moocBox {
   height: 300px;
   margin-top: 10px;
   overflow: hidden;
+  text-align: left;
+  border-radius: 10px;
+  box-shadow: 2px 8px 18px rgba(80, 70, 60, 0.08);
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
 }
 
+.commits-box.is-held,
+#moocBox.is-held {
+  overflow-y: auto;
+}
+
+.commits-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.commits-box::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.commits-track {
+  will-change: transform;
+}
+
+.commits-list,
 #moocBox ul {
-  padding-inline-start: 0px;
+  margin: 0;
+  padding: 8px 0;
+  padding-inline-start: 0;
 }
 
+.commits-list li,
 #moocBox ul li {
-  height: 24px;
+  min-height: 28px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  padding: 4px 12px 4px 0;
 }
 
+.commits-list li.is-latest a,
+#moocBox ul li.is-latest a {
+  color: rgba(0, 0, 0, 0.78);
+}
+
+.commits-list a,
 #moocBox ul li a {
+  flex: 1;
+  min-width: 0;
   display: block;
   overflow: hidden;
-  text-indent: 15px;
-  height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-indent: 14px;
+  line-height: 1.4;
 }
 
+.commits-list span,
 #moocBox ul li span {
+  flex: none;
   color: #999;
-  display: none;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
 }
 
 .footer {
