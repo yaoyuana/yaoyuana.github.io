@@ -1,0 +1,1642 @@
+/* ==========================================================
+   24 · 日子是散装的 —— Life Slices 特刊样式
+   ========================================================== */
+
+body {
+  background:
+    radial-gradient(900px 540px at 10% -4%, rgba(244, 185, 66, 0.22), transparent 62%),
+    radial-gradient(760px 500px at 96% 22%, rgba(134, 171, 152, 0.18), transparent 60%),
+    radial-gradient(620px 420px at 50% 104%, rgba(203, 146, 110, 0.12), transparent 60%),
+    #f4eee1 !important;
+}
+
+#content {
+  width: 94% !important;
+  max-width: 1280px !important;
+}
+
+#primary {
+  max-width: none !important;
+  min-height: 86vh;
+  margin: 0 auto;
+}
+
+.post-header {
+  display: none;
+}
+
+.post .post-content {
+  min-height: auto;
+  line-height: normal;
+}
+
+.post .post-content a:hover {
+  border-bottom: 0 !important;
+}
+
+#life-slices {
+  --ls-paper: #f4eee1;
+  --ls-cream: #fffaf0;
+  --ls-ink: #2c261f;
+  --ls-ink-soft: #5b5043;
+  --ls-muted: #8a7a67;
+  --ls-sun: #f2b441;
+  --ls-rust: #b6542d;
+  --ls-pink: #e23a7d;
+  --ls-pink-soft: #f8dfe8;
+  --ls-bamboo: #466b43;
+  --ls-leaf: #edf2dd;
+  --ls-night: #17131f;
+  --ls-night-soft: #241c2e;
+  --ls-orange: #ff8a3d;
+  --ls-lime: #d7ff5f;
+  color: var(--ls-ink);
+  font-family: 'Harmony_Regular', 'Microsoft JhengHei', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  padding: 8px 0 46px;
+  position: relative;
+  overflow: visible;
+}
+
+#life-slices *,
+#life-slices *::before,
+#life-slices *::after {
+  box-sizing: border-box;
+}
+
+#life-slices p {
+  margin: 0;
+  text-indent: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  cursor: auto;
+}
+
+#life-slices img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  vertical-align: middle;
+}
+
+#life-slices figure {
+  margin: 0;
+}
+
+#life-slices a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#life-slices ::selection {
+  background: var(--ls-sun);
+  color: var(--ls-ink);
+}
+
+#life-slices .ls-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+#life-slices .ls-hero-photo .ls-photo > img,
+#life-slices .ls-bird .ls-photo > img,
+#life-slices .ls-bead .ls-photo > img,
+#life-slices .ls-cake .ls-photo > img,
+#life-slices .ls-snow-card .ls-photo > img,
+#life-slices .ls-film .ls-photo > img,
+#life-slices .ls-bamboo-frame .ls-photo > img,
+#life-slices .ls-night-lead .ls-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 封面 ---------- */
+
+.ls-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(300px, 0.82fr);
+  gap: clamp(30px, 5.5vw, 78px);
+  align-items: center;
+  padding: 30px 0 46px;
+  position: relative;
+}
+
+.ls-hero::before {
+  content: "";
+  position: absolute;
+  right: 31%;
+  top: 16px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 180, 65, 0.34), rgba(242, 180, 65, 0) 68%);
+  filter: blur(4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ls-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.ls-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 22px !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 0.76em !important;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ls-rust) !important;
+}
+
+.ls-kicker span + span::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  margin-right: 14px;
+  vertical-align: middle;
+  background: rgba(182, 84, 45, 0.55);
+}
+
+#life-slices .ls-title {
+  margin: 0;
+  padding: 0;
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif;
+  font-weight: 700;
+  font-size: clamp(3.4rem, 7.7vw, 7.1rem);
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  color: var(--ls-ink);
+}
+
+.ls-title span {
+  display: block;
+}
+
+.ls-title span:nth-child(2) {
+  padding-left: clamp(8px, 3.2vw, 46px);
+  position: relative;
+}
+
+.ls-title span:nth-child(2)::after {
+  content: "";
+  display: inline-block;
+  width: clamp(12px, 1.5vw, 20px);
+  height: clamp(12px, 1.5vw, 20px);
+  margin-left: 12px;
+  border-radius: 50%;
+  background: var(--ls-sun);
+  vertical-align: 0.16em;
+}
+
+#life-slices .ls-title-en {
+  margin: 14px 0 0;
+  padding-left: 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.78em;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--ls-muted);
+}
+
+.ls-lead {
+  max-width: 30em;
+  margin-top: 28px !important;
+  padding-left: 18px;
+  border-left: 2px solid rgba(182, 84, 45, 0.42);
+  font-size: 1.06em !important;
+  line-height: 2.05 !important;
+  color: var(--ls-ink-soft) !important;
+}
+
+.ls-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+.ls-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border: 1px solid rgba(74, 60, 44, 0.22);
+  border-radius: 999px;
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: #6a5a48;
+  background: rgba(255, 252, 244, 0.55);
+}
+
+.ls-hero-meta span:first-child {
+  background: var(--ls-ink);
+  border-color: var(--ls-ink);
+  color: #f8f1e3;
+}
+
+/* 封面照片：拍立得 / 手帐拼贴 */
+
+.ls-hero-photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+  margin-top: 12px;
+  padding: 13px 13px 62px;
+  background: var(--ls-cream);
+  border-radius: 6px;
+  box-shadow:
+    0 24px 54px rgba(88, 60, 26, 0.22),
+    0 2px 0 rgba(255, 255, 255, 0.7) inset;
+  transform: rotate(2.2deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
+}
+
+.ls-hero-photo:hover {
+  transform: rotate(0.4deg) translateY(-4px);
+  box-shadow:
+    0 30px 64px rgba(88, 60, 26, 0.26),
+    0 2px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+.ls-hero-photo .ls-photo {
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 3 / 4;
+  background: #e7dcc6;
+}
+
+.ls-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.ls-hero-photo:hover img {
+  transform: scale(1.035);
+}
+
+.ls-hero-photo figcaption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.93em;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #5a4a38;
+  text-align: center;
+}
+
+.ls-tape {
+  position: absolute;
+  z-index: 2;
+  width: 96px;
+  height: 26px;
+  background: rgba(244, 199, 99, 0.72);
+  box-shadow: 0 1px 3px rgba(90, 70, 30, 0.15);
+  opacity: 0.92;
+}
+
+.ls-tape-a {
+  top: -12px;
+  left: 34px;
+  transform: rotate(-6deg);
+}
+
+.ls-tape-b {
+  right: 26px;
+  bottom: -11px;
+  width: 76px;
+  transform: rotate(4deg);
+  background: rgba(226, 126, 160, 0.56);
+}
+
+.ls-sticker {
+  position: absolute;
+  right: -24px;
+  top: 30px;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--ls-sun);
+  background: #fff4d6;
+  color: var(--ls-rust);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.7em;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  box-shadow: 0 6px 16px rgba(120, 82, 30, 0.16);
+}
+
+/* ---------- 滚动字幕 ---------- */
+
+.ls-marquee {
+  overflow: hidden;
+  margin: 4px 0 24px;
+  padding: 13px 0;
+  border-top: 1px solid rgba(67, 54, 39, 0.2);
+  border-bottom: 1px solid rgba(67, 54, 39, 0.2);
+  color: #6b5b47;
+}
+
+.ls-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ls-marquee 32s linear infinite;
+}
+
+.ls-marquee:hover .ls-marquee-track {
+  animation-play-state: paused;
+}
+
+.ls-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  white-space: nowrap;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 1.02em;
+  letter-spacing: 0.14em;
+}
+
+.ls-marquee-group i {
+  font-style: normal;
+  color: var(--ls-sun);
+}
+
+@keyframes ls-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 目录卡片 ---------- */
+
+.ls-index {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.ls-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  padding: 16px 18px;
+  border: 1px solid rgba(67, 54, 39, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 252, 245, 0.62);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ls-index a:hover {
+  transform: translateY(-3px);
+  background: #fffaf0;
+  box-shadow: 0 12px 26px rgba(73, 55, 34, 0.1);
+}
+
+.ls-index b {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.45em;
+  font-weight: 400;
+  color: var(--ls-rust);
+}
+
+.ls-index a:nth-child(2) b { color: var(--ls-pink); }
+.ls-index a:nth-child(3) b { color: #7050a8; }
+
+.ls-index span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.98em;
+  color: var(--ls-ink);
+  letter-spacing: 0.05em;
+}
+
+.ls-index em {
+  font-style: normal;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: var(--ls-muted);
+}
+
+/* ---------- 章节通用 ---------- */
+
+.ls-chapter {
+  position: relative;
+  padding: 26px 0 60px;
+}
+
+.ls-ch-head {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2.6vw, 32px);
+  margin-bottom: 26px;
+}
+
+.ls-ch-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(4.6rem, 10vw, 8.8rem);
+  font-weight: 400;
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.4px rgba(44, 38, 31, 0.5);
+  user-select: none;
+}
+
+.ls-ch-kicker {
+  margin-bottom: 8px !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 0.72em !important;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ls-rust) !important;
+}
+
+#life-slices .ls-ch-head h2 {
+  margin: 0;
+  padding: 0;
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.08em;
+  color: var(--ls-ink);
+}
+
+.ls-ch-sub {
+  margin-top: 9px !important;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif !important;
+  font-size: 1.02em !important;
+  letter-spacing: 0.08em;
+  color: var(--ls-muted) !important;
+}
+
+.ls-prose {
+  max-width: 44em;
+  font-size: 1.04em;
+  line-height: 2.05;
+  letter-spacing: 0.01em;
+  color: #4d4236;
+}
+
+#life-slices .ls-prose p + p {
+  margin-top: 1.05em;
+}
+
+/* ---------- 01 窗台与掌心 ---------- */
+
+.ls-ch-sun {
+  padding-top: 34px;
+}
+
+.ls-ch-sun .ls-ch-head {
+  margin-bottom: 20px;
+}
+
+.ls-sun-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "bird bead"
+    "bird cake";
+  gap: clamp(22px, 3.4vw, 46px) clamp(24px, 4vw, 58px);
+  align-items: center;
+  margin: 38px 0 44px;
+}
+
+.ls-bird {
+  grid-area: bird;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 390px;
+  justify-self: center;
+}
+
+.ls-bird .ls-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 8px solid #fffaf0;
+  border-radius: 220px 220px 24px 24px;
+  box-shadow:
+    0 20px 44px rgba(99, 70, 34, 0.18),
+    0 0 0 1px rgba(97, 72, 44, 0.08);
+  background: #e9dfcc;
+}
+
+.ls-bird .ls-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transition: transform 0.8s ease;
+}
+
+.ls-bird:hover .ls-photo img {
+  transform: scale(1.04);
+}
+
+.ls-bird figcaption {
+  margin-top: 16px;
+  text-align: center;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.98em;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  color: #6e5d49;
+}
+
+.ls-bead {
+  grid-area: bead;
+  position: relative;
+  justify-self: end;
+  width: min(100%, 350px);
+  padding: 11px 11px 68px;
+  background: #fffdf8;
+  box-shadow: 0 18px 38px rgba(85, 59, 29, 0.18);
+  transform: rotate(2.4deg);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ls-bead:hover {
+  transform: rotate(0.4deg) translateY(-4px);
+  box-shadow: 0 24px 46px rgba(85, 59, 29, 0.22);
+}
+
+.ls-bead .ls-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e9dfcc;
+}
+
+.ls-bead img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+.ls-bead figcaption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 17px;
+  text-align: center;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.93em;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  color: #5c4c3a;
+}
+
+.ls-bead .ls-tape {
+  top: -12px;
+  left: 50%;
+  width: 86px;
+  margin-left: -43px;
+  transform: rotate(-3deg);
+  background: rgba(221, 143, 171, 0.56);
+}
+
+.ls-cake {
+  grid-area: cake;
+  justify-self: end;
+  width: min(100%, 350px);
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 18px 12px 12px;
+  background: #2b241e;
+  color: #f8ecd8;
+  border-radius: 6px;
+  box-shadow: 0 18px 38px rgba(55, 39, 22, 0.24);
+  transform: rotate(-1.4deg);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ls-cake:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 24px 44px rgba(55, 39, 22, 0.28);
+}
+
+.ls-cake .ls-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #4b3d2d;
+}
+
+.ls-cake img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-cake-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ls-cake-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.9em;
+  line-height: 1;
+  color: var(--ls-sun);
+}
+
+.ls-cake-label {
+  font-size: 0.76em;
+  letter-spacing: 0.16em;
+  color: #d8c3a1;
+}
+
+.ls-cake-note {
+  margin-top: 4px !important;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif !important;
+  font-size: 0.9em !important;
+  line-height: 1.55 !important;
+  color: #e5d6be !important;
+}
+
+/* 雪天双联 */
+
+.ls-snow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(26px, 4.5vw, 58px);
+  align-items: center;
+  margin-top: 44px;
+  padding-top: 38px;
+  border-top: 1px dashed rgba(90, 70, 45, 0.28);
+}
+
+#life-slices .ls-snow-copy h3 {
+  margin: 0 0 16px;
+  padding: 0;
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  color: var(--ls-ink);
+}
+
+.ls-snow-copy p {
+  font-size: 1em !important;
+  line-height: 2.05 !important;
+  color: #514639 !important;
+}
+
+#life-slices .ls-snow-copy p + p {
+  margin-top: 1em !important;
+}
+
+.ls-snow-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  padding: 4px 6px 10px;
+}
+
+.ls-snow-card {
+  position: relative;
+  padding: 10px 10px 56px;
+  background: #fffdf8;
+  box-shadow: 0 16px 34px rgba(84, 65, 45, 0.16);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ls-snow-card:nth-child(1) {
+  transform: rotate(-2deg);
+}
+
+.ls-snow-card:nth-child(2) {
+  transform: rotate(1.8deg) translateY(20px);
+}
+
+.ls-snow-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 22px 42px rgba(84, 65, 45, 0.22);
+}
+
+.ls-snow-card:nth-child(2):hover {
+  transform: rotate(0deg) translateY(16px);
+}
+
+.ls-snow-card .ls-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e6e2da;
+}
+
+.ls-snow-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-snow-card figcaption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 15px;
+  text-align: center;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.88em;
+  line-height: 1.5;
+  color: #5c5044;
+}
+
+.ls-snow-card .ls-tape {
+  top: -11px;
+  left: 50%;
+  width: 74px;
+  margin-left: -37px;
+  transform: rotate(-2deg);
+  background: rgba(167, 199, 202, 0.55);
+}
+
+/* ---------- 02 粉色列车 ---------- */
+
+.ls-ch-train {
+  margin-top: 14px;
+  padding: 64px 0 76px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(226, 58, 125, 0.16), transparent 36%),
+    radial-gradient(circle at 6% 86%, rgba(70, 107, 67, 0.16), transparent 38%),
+    var(--ls-leaf);
+  box-shadow: 0 0 0 100vmax var(--ls-leaf);
+  clip-path: inset(0 -100vmax);
+}
+
+.ls-ch-train .ls-ch-num {
+  -webkit-text-stroke-color: rgba(226, 58, 125, 0.6);
+}
+
+.ls-ch-train .ls-ch-kicker {
+  color: #c92a69 !important;
+}
+
+.ls-ch-train .ls-ch-sub {
+  color: #68775d !important;
+}
+
+.ls-ch-train .ls-prose {
+  color: #3f4c37;
+}
+
+.ls-film {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 27px 0 44px;
+  padding: 27px 16px 22px;
+  background: #1d201a;
+  border-radius: 18px;
+  box-shadow: 0 22px 44px rgba(44, 59, 29, 0.24);
+  scrollbar-width: none;
+}
+
+.ls-film::-webkit-scrollbar {
+  display: none;
+}
+
+.ls-film::before,
+.ls-film::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 9px;
+  background: radial-gradient(circle, rgba(244, 238, 225, 0.78) 0 2.4px, transparent 3px) 0 0 / 22px 9px repeat-x;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.ls-film::before { top: 6px; }
+.ls-film::after { bottom: 6px; }
+
+.ls-film figure {
+  position: relative;
+  min-width: 0;
+}
+
+.ls-film .ls-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #33372f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.ls-film img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  filter: saturate(0.96);
+}
+
+.ls-film figure:hover img {
+  transform: scale(1.045);
+  filter: saturate(1.05);
+}
+
+.ls-film figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 4px 0;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.92em;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #e8e2d3;
+}
+
+.ls-film figcaption b {
+  flex: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #ff9ac2;
+}
+
+.ls-train-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: center;
+  margin-top: 6px;
+}
+
+.ls-bamboo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  padding: 11px;
+  background: #fffaf0;
+  border-radius: 5px;
+  box-shadow: 0 20px 44px rgba(55, 73, 37, 0.2);
+  transform: rotate(-1.6deg);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ls-bamboo-frame:hover {
+  transform: rotate(0.4deg) translateY(-4px);
+  box-shadow: 0 26px 52px rgba(55, 73, 37, 0.24);
+}
+
+.ls-bamboo-frame .ls-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #dfe6d1;
+}
+
+.ls-bamboo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.ls-round-stamp {
+  position: absolute;
+  top: -26px;
+  right: -22px;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ls-pink);
+  border-radius: 50%;
+  background: #fff7f9;
+  color: var(--ls-pink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.66em;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(11deg);
+  box-shadow: 0 6px 14px rgba(160, 46, 91, 0.14);
+}
+
+.ls-train-quote {
+  min-width: 0;
+}
+
+.ls-bigquote {
+  margin: 0 0 22px !important;
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: clamp(1.85rem, 3.2vw, 2.8rem) !important;
+  font-weight: 700;
+  line-height: 1.45 !important;
+  letter-spacing: 0.05em;
+  color: #2f3b2b !important;
+}
+
+.ls-bigquote em {
+  font-style: normal;
+  color: var(--ls-pink);
+}
+
+.ls-train-quote .ls-prose {
+  max-width: 32em;
+}
+
+.ls-ticket {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+  margin-top: 24px;
+  padding: 13px 24px 13px 20px;
+  background: #fffaf0;
+  border: 1px dashed rgba(226, 58, 125, 0.75);
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: 4px 4px 0 rgba(226, 58, 125, 0.14);
+  transform: rotate(-1.2deg);
+  color: #4e3b44;
+}
+
+.ls-ticket::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ls-leaf);
+  border-right: 1px dashed rgba(226, 58, 125, 0.75);
+  transform: translateY(-50%);
+}
+
+.ls-ticket small {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.68em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b25a7e;
+}
+
+.ls-ticket b {
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 1.06em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #3a2e36;
+}
+
+.ls-ticket span {
+  font-size: 0.78em;
+  letter-spacing: 0.06em;
+  color: #9a7b87;
+}
+
+/* ---------- 03 万圣夜 ---------- */
+
+.ls-ch-night {
+  margin-top: 0;
+  padding: 72px 0 86px;
+  background:
+    radial-gradient(760px 540px at 90% 4%, rgba(255, 138, 61, 0.17), transparent 62%),
+    radial-gradient(660px 480px at 2% 72%, rgba(215, 255, 95, 0.08), transparent 62%),
+    radial-gradient(560px 420px at 52% 100%, rgba(121, 83, 182, 0.2), transparent 60%),
+    var(--ls-night);
+  box-shadow: 0 0 0 100vmax var(--ls-night);
+  clip-path: inset(0 -100vmax);
+  color: #f5ecdf;
+}
+
+.ls-ch-night .ls-ch-num {
+  -webkit-text-stroke-color: rgba(255, 138, 61, 0.72);
+}
+
+.ls-ch-night .ls-ch-kicker {
+  color: var(--ls-lime) !important;
+}
+
+#life-slices .ls-ch-night .ls-ch-head h2 {
+  color: #fbf1e3;
+}
+
+.ls-ch-night .ls-ch-sub {
+  color: #b9a9c4 !important;
+}
+
+.ls-ch-night .ls-prose {
+  color: #cfc4d7;
+}
+
+.ls-night-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(28px, 4.6vw, 62px);
+  align-items: center;
+  margin: 4px 0 44px;
+}
+
+.ls-night-lead {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+  padding: 10px 10px 66px;
+  background: var(--ls-night-soft);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38);
+  transform: rotate(-1.8deg);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.ls-night-lead:hover {
+  transform: rotate(0.4deg) translateY(-4px);
+  box-shadow: 0 30px 58px rgba(0, 0, 0, 0.42);
+}
+
+.ls-night-lead .ls-photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #2e2538;
+}
+
+.ls-night-lead img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-night-lead figcaption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 15px;
+  text-align: center;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.88em;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  color: #d7c8d6;
+}
+
+.ls-night-lead .ls-tape {
+  top: -12px;
+  left: 50%;
+  width: 88px;
+  margin-left: -44px;
+  transform: rotate(2deg);
+  background: rgba(255, 138, 61, 0.5);
+}
+
+.ls-night-text {
+  max-width: 45em;
+}
+
+.ls-night-text .ls-prose + .ls-prose {
+  margin-top: 1.05em;
+}
+
+.ls-night-text .ls-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.ls-night-text .ls-meta-line span {
+  padding: 5px 12px;
+  border: 1px solid rgba(215, 255, 95, 0.35);
+  border-radius: 999px;
+  color: var(--ls-lime);
+  font-size: 0.78em;
+  letter-spacing: 0.1em;
+}
+
+.ls-mosaic {
+  column-count: 3;
+  column-gap: 24px;
+  margin: 8px 0 34px;
+}
+
+.ls-shot {
+  --tilt: 0deg;
+  --tape: rgba(255, 208, 92, 0.72);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 26px;
+  padding: 10px 10px 15px;
+  background: #fbf5ea;
+  color: #2d2633;
+  border-radius: 4px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
+  transform: rotate(var(--tilt));
+  transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.38s ease;
+  break-inside: avoid;
+}
+
+.ls-shot::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 68px;
+  height: 21px;
+  margin-left: -34px;
+  background: var(--tape);
+  opacity: 0.9;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transform: rotate(-2deg);
+  z-index: 2;
+}
+
+.ls-shot:hover {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.4);
+  z-index: 3;
+}
+
+.ls-shot:nth-child(3n + 1) { --tilt: -1.2deg; --tape: rgba(255, 208, 92, 0.72); }
+.ls-shot:nth-child(3n + 2) { --tilt: 1.4deg; --tape: rgba(215, 255, 95, 0.56); }
+.ls-shot:nth-child(3n) { --tilt: -0.7deg; --tape: rgba(255, 138, 61, 0.5); }
+.ls-shot:nth-child(4n) { --tape: rgba(233, 147, 183, 0.55); }
+
+.ls-shot .ls-photo {
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ded6ca;
+}
+
+.ls-shot img {
+  width: 100%;
+  height: auto;
+  filter: saturate(0.97) contrast(1.01);
+}
+
+.ls-shot-cap {
+  padding: 11px 4px 0;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.94em;
+  line-height: 1.62;
+  letter-spacing: 0.02em;
+  color: #493f50;
+}
+
+.ls-shot-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ls-night);
+  color: var(--ls-lime);
+  font-family: 'Harmony_Regular', 'Microsoft YaHei', sans-serif;
+  font-size: 0.7em;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+}
+
+.ls-shot:nth-child(3n + 2) .ls-shot-tag {
+  background: var(--ls-orange);
+  color: #261510;
+}
+
+.ls-shot:nth-child(4n) .ls-shot-tag {
+  background: #6e4ba4;
+  color: #f6ecff;
+}
+
+#life-slices .ls-night-quote {
+  position: relative;
+  max-width: 760px;
+  margin: 42px auto 0 !important;
+  padding: 0 24px !important;
+  background: transparent !important;
+  border: 0 !important;
+  text-align: center !important;
+  color: #f5e9d8 !important;
+}
+
+.ls-night-quote::before {
+  content: "“";
+  display: block;
+  margin-bottom: 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3.4em;
+  line-height: 0.55;
+  color: var(--ls-orange);
+}
+
+#life-slices .ls-night-quote p {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif !important;
+  font-size: clamp(1.3rem, 2.45vw, 1.95rem) !important;
+  line-height: 1.75 !important;
+  letter-spacing: 0.06em;
+  text-align: center !important;
+  color: #f5e9d8 !important;
+}
+
+/* ---------- 结尾 ---------- */
+
+.ls-outro {
+  padding: 76px 0 30px;
+  text-align: center;
+}
+
+.ls-outro-mark {
+  display: inline-block;
+  padding: 6px 15px;
+  border: 1px solid rgba(120, 90, 55, 0.35);
+  border-radius: 999px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.74em;
+  letter-spacing: 0.28em;
+  color: #9b7c59;
+}
+
+#life-slices .ls-outro h2 {
+  margin: 22px 0 20px;
+  padding: 0;
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  color: var(--ls-ink);
+}
+
+.ls-outro p {
+  max-width: 38em;
+  margin: 0 auto !important;
+  font-size: 1.02em !important;
+  line-height: 2.05 !important;
+  color: #5d5244 !important;
+}
+
+.ls-outro p + p {
+  margin-top: 0.9em !important;
+}
+
+.ls-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 11px;
+  justify-content: center;
+  margin: 30px 0 22px;
+}
+
+.ls-tag-cloud span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.7);
+  border: 1px solid rgba(90, 71, 48, 0.16);
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif;
+  font-size: 0.92em;
+  letter-spacing: 0.06em;
+  color: #6a5843;
+}
+
+.ls-outro .ls-sign {
+  margin-top: 22px !important;
+  font-family: 'KaiTi', 'STKaiti', 'Kaiti SC', serif !important;
+  font-size: 0.92em !important;
+  letter-spacing: 0.16em;
+  color: #8d7c68 !important;
+}
+
+/* ---------- 滚动入场 ---------- */
+
+.ls-anim .ls-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.ls-anim .ls-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 文章底部标签与评论间距 */
+
+.post-footer {
+  margin-top: 38px;
+}
+
+.post-tags a {
+  background: rgba(182, 84, 45, 0.12);
+  border-radius: 999px;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media screen and (max-width: 980px) {
+  .ls-hero {
+    gap: 36px;
+  }
+
+  .ls-mosaic {
+    column-count: 2;
+  }
+
+  .ls-sticker {
+    right: -10px;
+    width: 74px;
+    height: 74px;
+    font-size: 0.62em;
+  }
+}
+
+@media screen and (max-width: 840px) {
+  .ls-hero {
+    grid-template-columns: 1fr;
+    padding-top: 18px;
+  }
+
+  .ls-hero-copy {
+    text-align: left;
+  }
+
+  .ls-hero-photo {
+    justify-self: center;
+    max-width: 400px;
+  }
+
+  .ls-index {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-sun-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "bird"
+      "bead"
+      "cake";
+    gap: 30px;
+  }
+
+  .ls-bird {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .ls-bead,
+  .ls-cake {
+    justify-self: center;
+  }
+
+  .ls-snow {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ls-snow-copy {
+    max-width: 36em;
+  }
+
+  .ls-snow-shots {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .ls-train-feature {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ls-bamboo-frame {
+    max-width: 380px;
+  }
+
+  .ls-round-stamp {
+    right: -12px;
+  }
+
+  .ls-night-intro {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .ls-night-lead {
+    max-width: 320px;
+  }
+}
+
+@media screen and (max-width: 620px) {
+  #life-slices {
+    padding-top: 2px;
+  }
+
+  .ls-hero {
+    padding-bottom: 34px;
+  }
+
+  .ls-kicker {
+    letter-spacing: 0.18em;
+  }
+
+  .ls-title {
+    font-size: clamp(2.9rem, 15vw, 4.4rem);
+  }
+
+  .ls-title span:nth-child(2) {
+    padding-left: 10px;
+  }
+
+  .ls-lead {
+    font-size: 1em !important;
+    padding-left: 14px;
+  }
+
+  .ls-hero-photo {
+    padding: 10px 10px 54px;
+    max-width: 330px;
+  }
+
+  .ls-hero-photo figcaption {
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    font-size: 0.88em;
+  }
+
+  .ls-sticker {
+    right: -6px;
+    top: 18px;
+  }
+
+  .ls-marquee {
+    margin-bottom: 18px;
+  }
+
+  .ls-index {
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .ls-index a {
+    padding: 13px 15px;
+  }
+
+  .ls-ch-head {
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .ls-ch-num {
+    font-size: 4.2rem;
+  }
+
+  .ls-chapter {
+    padding-bottom: 46px;
+  }
+
+  .ls-ch-train,
+  .ls-ch-night {
+    padding-top: 44px;
+    padding-bottom: 50px;
+  }
+
+  .ls-bird .ls-photo {
+    border-width: 6px;
+    border-radius: 180px 180px 20px 20px;
+  }
+
+  .ls-cake {
+    grid-template-columns: 92px minmax(0, 1fr);
+    padding: 10px 14px 10px 10px;
+    gap: 13px;
+  }
+
+  .ls-cake-num {
+    font-size: 2.4em;
+  }
+
+  .ls-snow-shots {
+    gap: 14px;
+    padding: 2px 4px 18px;
+  }
+
+  .ls-snow-card {
+    padding: 8px 8px 58px;
+  }
+
+  .ls-snow-card figcaption {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    font-size: 0.8em;
+  }
+
+  .ls-film {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 25px 16px 22px;
+  }
+
+  .ls-film figure {
+    flex: 0 0 74%;
+    scroll-snap-align: center;
+  }
+
+  .ls-film .ls-photo {
+    aspect-ratio: 3 / 4;
+  }
+
+  .ls-film img {
+    object-position: 50% 32%;
+  }
+
+  .ls-bamboo-frame {
+    max-width: 330px;
+  }
+
+  .ls-bigquote {
+    font-size: 1.65rem !important;
+  }
+
+  .ls-night-lead {
+    max-width: 290px;
+  }
+
+  .ls-mosaic {
+    column-count: 1;
+    column-gap: 0;
+  }
+
+  .ls-shot {
+    display: block;
+    max-width: 420px;
+    margin: 0 auto 24px;
+  }
+
+  #life-slices .ls-night-quote {
+    padding: 0 6px !important;
+  }
+
+  .ls-outro {
+    padding-top: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-marquee-track {
+    animation: none;
+  }
+
+  .ls-anim .ls-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  #life-slices * {
+    transition-duration: 0.01ms !important;
+  }
+}
