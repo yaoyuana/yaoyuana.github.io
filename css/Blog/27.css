@@ -188,7 +188,7 @@ body.pp-body #nav-top input:checked ~ span:nth-child(3) {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 999;
+  z-index: 60;
   width: 100%;
   height: 3px;
   background: rgba(255, 217, 102, 0.12);
@@ -210,6 +210,7 @@ body.pp-body #nav-top input:checked ~ span:nth-child(3) {
   display: block;
   width: 100%;
   overflow: hidden;
+  cursor: zoom-in;
   background-color: #f5ead6;
   background-image: var(--ph);
   background-size: cover;
