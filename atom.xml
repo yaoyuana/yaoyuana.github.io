@@ -6,7 +6,7 @@
   <link href="https://yaoyuan.vip/atom.xml" rel="self"/>
   
   <link href="https://yaoyuan.vip/"/>
-  <updated>2026-12-29T09:58:44.322Z</updated>
+  <updated>2026-12-30T01:20:04.446Z</updated>
   <id>https://yaoyuan.vip/</id>
   
   <author>
@@ -15,6 +15,25 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>雪落灯明</title>
+    <link href="https://yaoyuan.vip/2026/12/30/26-%E9%9B%AA%E8%90%BD%E7%81%AF%E6%98%8E/"/>
+    <id>https://yaoyuan.vip/2026/12/30/26-%E9%9B%AA%E8%90%BD%E7%81%AF%E6%98%8E/</id>
+    <published>2026-12-30T13:00:00.000Z</published>
+    <updated>2026-12-30T01:20:04.446Z</updated>
+    
+    
+    <summary type="html">十二月的风把灯一盏一盏点亮。二十格圣诞倒数，等一场雪、一盏灯、一个人，把它们慢慢填满。</summary>
+    
+    
+    
+    
+    <category term="小情绪" scheme="https://yaoyuan.vip/tags/%E5%B0%8F%E6%83%85%E7%BB%AA/"/>
+    
+    <category term="圣诞" scheme="https://yaoyuan.vip/tags/%E5%9C%A3%E8%AF%9E/"/>
+    
+  </entry>
   
   <entry>
     <title>山野有信</title>
@@ -365,29 +384,6 @@ body{
     
     
     <category term="small talk" scheme="https://yaoyuan.vip/tags/small-talk/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>模块和命名空间</title>
-    <link href="https://yaoyuan.vip/2022/11/01/6-%E6%A8%A1%E5%9D%97%E5%92%8C%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4/"/>
-    <id>https://yaoyuan.vip/2022/11/01/6-%E6%A8%A1%E5%9D%97%E5%92%8C%E5%91%BD%E5%90%8D%E7%A9%BA%E9%97%B4/</id>
-    <published>2022-11-01T08:03:28.000Z</published>
-    <updated>2022-11-03T09:49:22.658Z</updated>
-    
-    
-      
-      
-    <summary type="html">&lt;h2 id=&quot;试试文章效果怎么样&quot;&gt;&lt;a href=&quot;#试试文章效果怎么样&quot; class=&quot;headerlink&quot; title=&quot;试试文章效果怎么样&quot;&gt;&lt;/a&gt;试试文章效果怎么样&lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;专门给文章加了目录喔（以字段toc区分）&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 </summary>
-      
-    
-    
-    
-    
-    <category term="Study-TS" scheme="https://yaoyuan.vip/tags/Study-TS/"/>
     
   </entry>
   
