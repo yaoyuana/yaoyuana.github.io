@@ -28,8 +28,7 @@ body.wl-body .post {
   box-shadow: none !important;
 }
 
-body.wl-body .post-header,
-body.wl-body .post-footer {
+body.wl-body .post-header {
   display: none !important;
 }
 
@@ -1002,3 +1001,183 @@ body.wl-body .post-content a:hover {
 }
 
 body.wl-body .dog-bubble { display: none !important; }
+
+/* ============================== SITE HEADER / COMMENTS ============================== */
+body.wl-body #masthead {
+  background: rgba(7, 12, 10, 0.9) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.15) !important;
+  backdrop-filter: blur(18px) saturate(1.15) !important;
+  box-shadow: 0 1px 0 rgba(216, 195, 157, 0.16), 0 14px 36px rgba(0, 0, 0, 0.24) !important;
+}
+
+body.wl-body .site-title,
+body.wl-body .site-title a,
+body.wl-body .site-title .logo {
+  color: #f0ede4 !important;
+}
+
+body.wl-body #nav-top .nav-top-items .menu-item a {
+  color: rgba(240, 237, 228, 0.82) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+}
+
+body.wl-body #nav-top .nav-top-items .menu-item a:hover {
+  color: #d8c39d !important;
+}
+
+body.wl-body #nav-top span.changeBtn {
+  background-color: rgba(240, 237, 228, 0.86) !important;
+}
+
+body.wl-body #nav-top input:checked ~ span:nth-child(2),
+body.wl-body #nav-top input:checked ~ span:nth-child(3) {
+  background-color: #c2a46f !important;
+}
+
+body.wl-body .post-footer {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: #060a08 !important;
+  color: rgba(232, 236, 228, 0.84) !important;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+}
+
+body.wl-body .post-footer .post-tags,
+body.wl-body .post-footer .post-nav {
+  display: none !important;
+}
+
+body.wl-body #comments {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto !important;
+  padding: 8px clamp(20px, 5vw, 48px) 96px !important;
+  border-top: 1px solid rgba(216, 195, 157, 0.14);
+  background: #060a08;
+}
+
+body.wl-body #comments::before {
+  content: "留 言";
+  display: block;
+  margin-bottom: 42px;
+  color: #f0ede4;
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  letter-spacing: 0.34em;
+  text-align: center;
+}
+
+body.wl-body #comments .tk-comments,
+body.wl-body #comments .tk-submit,
+body.wl-body #comments .tk-comments-container {
+  background: transparent !important;
+  color: rgba(232, 236, 228, 0.86) !important;
+}
+
+body.wl-body #comments .tk-comments-title {
+  display: none !important;
+}
+
+body.wl-body #comments .tk-comment {
+  margin: 0 !important;
+  padding: 24px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(216, 195, 157, 0.11) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+body.wl-body #comments .tk-comment:hover {
+  background: rgba(255, 255, 255, 0.018) !important;
+}
+
+body.wl-body #comments .tk-nick,
+body.wl-body #comments .tk-nick-name,
+body.wl-body #comments .tk-nick-link {
+  color: #e3d8bd !important;
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 1rem !important;
+  letter-spacing: 0.05em;
+}
+
+body.wl-body #comments .tk-content,
+body.wl-body #comments .tk-content p,
+body.wl-body #comments .tk-content a {
+  color: rgba(232, 236, 228, 0.84) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0.03em;
+}
+
+body.wl-body #comments .tk-time,
+body.wl-body #comments .tk-meta,
+body.wl-body #comments .tk-action-icon,
+body.wl-body #comments .tk-action-count {
+  color: rgba(196, 207, 197, 0.46) !important;
+}
+
+body.wl-body #comments .tk-avatar {
+  overflow: hidden;
+  border: 1px solid rgba(216, 195, 157, 0.28) !important;
+  border-radius: 50% !important;
+  background: #111a15 !important;
+}
+
+body.wl-body #comments .tk-textarea,
+body.wl-body #comments .tk-input,
+body.wl-body #comments .tk-preview,
+body.wl-body #comments .tk-nick-line input,
+body.wl-body #comments .tk-meta-input .input-group .form-control,
+body.wl-body #comments .tk-meta-input .input-group .input-group-prepend .input-group-text {
+  border-color: rgba(216, 195, 157, 0.2) !important;
+  border-radius: 2px !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  color: #f0ede4 !important;
+  box-shadow: none !important;
+}
+
+body.wl-body #comments .tk-textarea::placeholder,
+body.wl-body #comments .tk-input::placeholder,
+body.wl-body #comments .tk-nick-line input::placeholder {
+  color: rgba(196, 207, 197, 0.4) !important;
+}
+
+body.wl-body #comments .tk-submit .tk-row .tk-send {
+  border-color: #c2a46f !important;
+  border-radius: 2px !important;
+  background: #c2a46f !important;
+  color: #08100c !important;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+body.wl-body #comments .tk-submit .tk-row .tk-send:hover {
+  background: #d8c39d !important;
+}
+
+body.wl-body #comments .tk-submit .tk-row .tk-send .tk-loading,
+body.wl-body #comments .tk-submit .tk-row .tk-send svg {
+  color: #08100c !important;
+  fill: #08100c !important;
+}
+
+body.wl-body #comments .tk-comments-container .tk-comments-title,
+body.wl-body #comments .tk-replies-title,
+body.wl-body #comments .tk-comments-count {
+  color: rgba(196, 207, 197, 0.52) !important;
+}
+
+body.wl-body #comments .tk-comments-container .tk-comment .tk-replies .tk-comment {
+  border-left: 1px solid rgba(216, 195, 157, 0.18) !important;
+  border-bottom: 0 !important;
+  padding-left: 18px !important;
+}
+
+body.wl-body #colophon {
+  background: #060a08 !important;
+  border-top: 1px solid rgba(216, 195, 157, 0.08);
+  color: rgba(196, 207, 197, 0.38) !important;
+}
